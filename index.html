@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>血壓記錄</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <p class="eyebrow">個人健康紀錄</p>
+      <h1>血壓記錄</h1>
+      <p>簡單記錄每日血壓、脈搏與用藥狀況。</p>
+    </header>
+
+    <section class="card" aria-labelledby="entry-title">
+      <h2 id="entry-title">新增紀錄</h2>
+      <form id="blood-pressure-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="systolic">收縮壓 <span aria-hidden="true">*</span></label>
+            <div class="input-with-unit">
+              <input id="systolic" name="systolic" type="number" inputmode="numeric" min="1" step="1" placeholder="例如 120" required>
+              <span>mmHg</span>
+            </div>
+            <p class="error" id="systolic-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="diastolic">舒張壓 <span aria-hidden="true">*</span></label>
+            <div class="input-with-unit">
+              <input id="diastolic" name="diastolic" type="number" inputmode="numeric" min="1" step="1" placeholder="例如 80" required>
+              <span>mmHg</span>
+            </div>
+            <p class="error" id="diastolic-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="pulse">脈搏 <span aria-hidden="true">*</span></label>
+            <div class="input-with-unit">
+              <input id="pulse" name="pulse" type="number" inputmode="numeric" min="1" step="1" placeholder="例如 72" required>
+              <span>次/分</span>
+            </div>
+            <p class="error" id="pulse-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="medication">用藥狀況</label>
+            <select id="medication" name="medication">
+              <option value="無">無</option>
+              <option value="已服藥">已服藥</option>
+              <option value="未服藥">未服藥</option>
+            </select>
+          </div>
+
+          <div class="field field-full">
+            <label for="note">備註</label>
+            <textarea id="note" name="note" rows="3" placeholder="例如：早餐後"></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="save-button">儲存紀錄</button>
+      </form>
+    </section>
+
+    <section class="card records-section" aria-labelledby="records-title">
+      <div class="section-heading">
+        <h2 id="records-title">紀錄清單</h2>
+        <span id="record-count" class="record-count">0 筆</span>
+      </div>
+      <p id="empty-state" class="empty-state">尚無紀錄，請新增第一筆血壓資料。</p>
+      <ul id="record-list" class="record-list" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
