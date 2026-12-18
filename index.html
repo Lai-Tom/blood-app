@@ -4,14 +4,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>血壓記錄</title>
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("blood-pressure-theme");
+        var theme = savedTheme === "light" || savedTheme === "dark"
+          ? savedTheme
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+      } catch (error) {
+        document.documentElement.dataset.theme =
+          window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    }());
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="app-shell">
     <header class="app-header">
-      <p class="eyebrow">個人健康紀錄</p>
-      <h1>血壓記錄</h1>
-      <p>簡單記錄每日血壓、脈搏與用藥狀況。</p>
+      <div class="header-content">
+        <p class="eyebrow">個人健康紀錄</p>
+        <h1>血壓記錄</h1>
+        <p>簡單記錄每日血壓、脈搏與用藥狀況。</p>
+      </div>
+      <div class="theme-control" id="theme-control" role="group" aria-label="色彩主題" hidden>
+        <button type="button" class="theme-button" data-theme-value="light" aria-pressed="false">
+          淺色
+        </button>
+        <button type="button" class="theme-button" data-theme-value="dark" aria-pressed="false">
+          深色
+        </button>
+      </div>
+      <p class="visually-hidden" id="theme-status" role="status" aria-live="polite"></p>
     </header>
 
     <section class="card" aria-labelledby="entry-title">

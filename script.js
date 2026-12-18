@@ -3,6 +3,82 @@ const recordList = document.querySelector("#record-list");
 const emptyState = document.querySelector("#empty-state");
 const recordCount = document.querySelector("#record-count");
 const storageKey = "blood-pressure-records";
+const themeStorageKey = "blood-pressure-theme";
+const themeControl = document.querySelector("#theme-control");
+const themeStatus = document.querySelector("#theme-status");
+const themeButtons = Array.from(document.querySelectorAll("[data-theme-value]"));
+const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+
+let manuallySelectedTheme = null;
+
+function getValidSavedTheme() {
+  try {
+    const savedTheme = localStorage.getItem(themeStorageKey);
+    return savedTheme === "light" || savedTheme === "dark"
+      ? savedTheme
+      : null;
+  } catch (error) {
+    return null;
+  }
+}
+
+function applyTheme(theme, announce = false) {
+  document.documentElement.dataset.theme = theme;
+  themeButtons.forEach((button) => {
+    button.setAttribute(
+      "aria-pressed",
+      String(button.dataset.themeValue === theme)
+    );
+  });
+
+  if (announce) {
+    themeStatus.textContent = `${theme === "dark" ? "深色" : "淺色"}主題已套用`;
+  }
+}
+
+function setTheme(theme) {
+  manuallySelectedTheme = theme;
+  applyTheme(theme, true);
+
+  try {
+    localStorage.setItem(themeStorageKey, theme);
+  } catch (error) {
+    console.error("無法儲存主題設定：", error);
+  }
+}
+
+manuallySelectedTheme = getValidSavedTheme();
+applyTheme(
+  manuallySelectedTheme ||
+    (systemTheme.matches ? "dark" : "light")
+);
+themeControl.hidden = false;
+
+themeButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    setTheme(button.dataset.themeValue);
+  });
+});
+
+systemTheme.addEventListener("change", (event) => {
+  if (manuallySelectedTheme === null) {
+    applyTheme(event.matches ? "dark" : "light", true);
+  }
+});
+
+window.addEventListener("storage", (event) => {
+  if (event.key !== themeStorageKey) {
+    return;
+  }
+
+  if (event.newValue === "light" || event.newValue === "dark") {
+    manuallySelectedTheme = event.newValue;
+    applyTheme(event.newValue, true);
+  } else {
+    manuallySelectedTheme = null;
+    applyTheme(systemTheme.matches ? "dark" : "light", true);
+  }
+});
 
 const fields = {
   systolic: {
